@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advanced Theme Calculator</title>
+
+<style>
+
+/* ================= THEMES ================= */
+
+.theme-math{
+--environment-bg:linear-gradient(120deg,#dfe9f3,#ffffff);
+--casing-bg:#f8f9fa;
+--btn-bg:#ffffff;
+--text-color:#333;
+--accent-color:#3498db;
+--shadow-light:#ffffff;
+--shadow-dark:#d1d9e6;
+--screen-bg:#eef2f5;
+--screen-text:#2c3e50;
+}
+
+.theme-school{
+--environment-bg:linear-gradient(120deg,#d3cbb8,#8e9eab);
+--casing-bg:#2c3e50;
+--btn-bg:#34495e;
+--text-color:#ecf0f1;
+--accent-color:#e74c3c;
+--shadow-light:#3e5871;
+--shadow-dark:#1a242f;
+--screen-bg:#bdc3c7;
+--screen-text:#2c3e50;
+}
+
+.theme-dark{
+--environment-bg:linear-gradient(120deg,#1a1a1a,#000);
+--casing-bg:#1f1f1f;
+--btn-bg:#2b2b2b;
+--text-color:#fff;
+--accent-color:#ff3b3b;
+--shadow-light:#2e2e2e;
+--shadow-dark:#101010;
+--screen-bg:#444;
+--screen-text:#fff;
+}
+
+.theme-cyberpunk{
+--environment-bg:linear-gradient(120deg,#120424,#000);
+--casing-bg:#1a0633;
+--btn-bg:#220a42;
+--text-color:#00ffc3;
+--accent-color:#ff00ff;
+--shadow-light:#330066;
+--shadow-dark:#000;
+--screen-bg:#001100;
+--screen-text:#00ffcc;
+}
+
+/* ================= BODY ================= */
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+font-family:Segoe UI;
+background:var(--environment-bg);
+transition:0.4s;
+}
+
+/* ================= CONTROL PANEL ================= */
+
+.control-panel{
+background:rgba(255,255,255,0.9);
+padding:15px 25px;
+border-radius:10px;
+margin-bottom:25px;
+box-shadow:0 8px 20px rgba(0,0,0,0.3);
+}
+
+select{
+padding:8px;
+border-radius:6px;
+border:1px solid #ccc;
+font-weight:bold;
+}
+
+/* ================= CALCULATOR ================= */
+
+.calculator{
+background:var(--casing-bg);
+padding:25px;
+border-radius:20px;
+
+box-shadow:
+25px 25px 50px rgba(0,0,0,.6),
+inset 2px 2px 5px var(--shadow-light),
+inset -2px -2px 5px var(--shadow-dark);
+
+width:320px;
+}
+
+/* ================= DISPLAY ================= */
+
+.display input{
+width:100%;
+height:70px;
+font-size:2.5rem;
+text-align:right;
+border:none;
+border-radius:10px;
+padding:10px;
+background:var(--screen-bg);
+color:var(--screen-text);
+font-family:Courier New;
+box-shadow:inset 5px 5px 12px rgba(0,0,0,.5);
+margin-bottom:20px;
+}
+
+/* ================= KEYPAD ================= */
+
+.keypad{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:12px;
+}
+
+.btn{
+height:60px;
+border:none;
+border-radius:12px;
+font-size:1.2rem;
+font-weight:bold;
+color:var(--text-color);
+background:var(--btn-bg);
+cursor:pointer;
+
+box-shadow:
+6px 6px 10px var(--shadow-dark),
+-6px -6px 10px var(--shadow-light);
+
+transition:0.2s;
+}
+
+.btn:active{
+transform:scale(.95);
+box-shadow:
+inset 4px 4px 6px var(--shadow-dark),
+inset -4px -4px 6px var(--shadow-light);
+}
+
+.operator{
+color:var(--accent-color);
+font-size:1.4rem;
+}
+
+.clear{
+background:#e74c3c;
+color:white;
+}
+
+.backspace{
+background:#f39c12;
+color:white;
+}
+
+.equal{
+background:var(--accent-color);
+color:white;
+grid-row:span 2;
+}
+
+.zero{
+grid-column:span 2;
+}
+
+.sci{
+background:#6c8cff;
+color:white;
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:500px){
+
+.calculator{width:90%;}
+
+.btn{height:50px;}
+
+.display input{font-size:2rem;}
+
+}
+
+</style>
+</head>
+
+<body class="theme-math">
+
+<div class="control-panel">
+<label>Select Theme:</label>
+
+<select id="theme-selector">
+<option value="theme-math">Math Notebook</option>
+<option value="theme-school">University Desk</option>
+<option value="theme-dark">Hacker Dark</option>
+<option value="theme-cyberpunk">Cyberpunk</option>
+</select>
+
+</div>
+
+<div class="calculator">
+
+<div class="display">
+<input id="screen" value="0" disabled>
+</div>
+
+<div class="keypad">
+
+<button class="btn clear">AC</button>
+<button class="btn backspace">DEL</button>
+<button class="btn operator" data-value="/">÷</button>
+<button class="btn operator" data-value="*">×</button>
+
+<button class="btn sci" data-value="sqrt">√</button>
+<button class="btn sci" data-value="square">x²</button>
+<button class="btn sci" data-value="%">%</button>
+<button class="btn operator" data-value="-">−</button>
+
+<button class="btn" data-value="7">7</button>
+<button class="btn" data-value="8">8</button>
+<button class="btn" data-value="9">9</button>
+<button class="btn operator" data-value="+">+</button>
+
+<button class="btn" data-value="4">4</button>
+<button class="btn" data-value="5">5</button>
+<button class="btn" data-value="6">6</button>
+<button class="btn equal">=</button>
+
+<button class="btn" data-value="1">1</button>
+<button class="btn" data-value="2">2</button>
+<button class="btn" data-value="3">3</button>
+
+<button class="btn zero" data-value="0">0</button>
+<button class="btn" data-value=".">.</button>
+
+</div>
+</div>
+
+<script>
+
+/* ELEMENTS */
+
+const screen=document.getElementById("screen");
+const buttons=document.querySelectorAll(".btn");
+const themeSelector=document.getElementById("theme-selector");
+
+/* BUTTON EVENTS */
+
+buttons.forEach(btn=>{
+
+btn.addEventListener("click",()=>{
+
+const value=btn.dataset.value;
+
+if(btn.classList.contains("clear")) clearScreen();
+
+else if(btn.classList.contains("backspace")) deleteLast();
+
+else if(btn.classList.contains("equal")) calculate();
+
+else if(btn.classList.contains("sci")) scientific(value);
+
+else append(value);
+
+});
+
+});
+
+/* FUNCTIONS */
+
+function append(value){
+
+if(screen.value==="0"||screen.value==="Error")
+screen.value=value;
+
+else
+screen.value+=value;
+
+}
+
+function clearScreen(){
+screen.value="0";
+}
+
+function deleteLast(){
+
+if(screen.value.length<=1)
+screen.value="0";
+
+else
+screen.value=screen.value.slice(0,-1);
+
+}
+
+/* CALCULATE */
+
+function calculate(){
+
+try{
+
+let result=Function('"use strict";return ('+screen.value+')')();
+
+if(!isFinite(result))
+screen.value="Error";
+
+else
+screen.value=Math.round(result*100000000)/100000000;
+
+}
+
+catch{
+screen.value="Error";
+}
+
+}
+
+/* SCIENTIFIC */
+
+function scientific(type){
+
+let v=parseFloat(screen.value);
+
+if(type==="sqrt") screen.value=Math.sqrt(v);
+
+if(type==="square") screen.value=v*v;
+
+if(type==="%") screen.value=v/100;
+
+}
+
+/* KEYBOARD SUPPORT */
+
+document.addEventListener("keydown",(e)=>{
+
+if("0123456789+-*/.".includes(e.key))
+append(e.key);
+
+if(e.key==="Enter") calculate();
+
+if(e.key==="Backspace") deleteLast();
+
+if(e.key==="Escape") clearScreen();
+
+});
+
+/* THEME SWITCH */
+
+themeSelector.addEventListener("change",()=>{
+
+document.body.className=themeSelector.value;
+
+});
+
+</script>
+
+</body>
+</html>
